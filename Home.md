@@ -19,6 +19,8 @@ FasterBASIC is a modern, compiled BASIC dialect that generates native machine co
 
 - **[Classes and Objects](Classes-and-Objects)** - Object-oriented programming guide
 - **[Lists and Pattern Matching](Lists-and-Pattern-Matching)** - Dynamic collections and type dispatch
+- **[Workers](Workers)** - Safe concurrency with isolated background threads
+- **[MATCH RECEIVE](MATCH-RECEIVE)** - Typed message dispatch for worker communication
 - **[NEON SIMD Support](NEON-SIMD-Support)** - Automatic vectorization for performance
 
 ## Getting Started
@@ -78,6 +80,8 @@ Or with argument passthrough:
 - **Modern Type System** - Lists, HashMaps, user-defined types
 - **Exception Handling** - TRY/CATCH/FINALLY blocks
 - **SIMD Acceleration** - Automatic NEON vectorization on ARM64
+- **Workers** - Isolated background threads with `SPAWN`/`AWAIT`, `MARSHALL`/`UNMARSHALL`, and bidirectional messaging
+- **MATCH RECEIVE** - Typed message dispatch for worker communication — automatic unmarshalling, zero-copy bounce optimization
 - **Event-Driven** - Timer events and event loop support
 - **Graphics & Multimedia** - Built-in sprites, graphics, audio (via Superterminal integration, planned)
 - **Plugin System** - Extensible with C/C++ plugins
