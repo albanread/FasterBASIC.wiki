@@ -4,26 +4,23 @@
 
 FasterBASIC is a modern, high-performance implementation of the BASIC programming language. Unlike traditional BASIC interpreters, FasterBASIC is a full compiler that generates native machine code for AMD64, ARM64, and RISC-V architectures.
 
-The project has two compiler frontends:
+**Zig JIT Frontend** (`fbc`) — A newer frontend written in Zig 0.15 that shares the same QBE backend but adds a full **Just-In-Time compilation engine**, compiling BASIC source to native ARM64 machine code in memory and executing it instantly — no external assembler, linker, or temporary files required.
 
-1. **C++ AOT Frontend** (`fbc_qbe`) — A mature Ahead-of-Time compiler using a C++17 frontend and the QBE backend to produce standalone executables.
-2. **Zig JIT Frontend** (`fbc`) — A newer frontend written in Zig 0.15 that shares the same QBE backend but adds a full **Just-In-Time compilation engine**, compiling BASIC source to native ARM64 machine code in memory and executing it instantly — no external assembler, linker, or temporary files required.
-
-Both frontends support modern language features including **Object-Oriented Programming (Classes)**, **HashMaps**, **Lists with Pattern Matching**, **SIMD Acceleration (via NEON)**, **Exception Handling**, and a modular **Plugin System**.
+Support modern language features including **Object-Oriented Programming (Classes)**, **HashMaps**, **Lists with Pattern Matching**, **SIMD Acceleration (via NEON)**, **Exception Handling**, and a modular **Plugin System**.
 
 ## Compiler Architecture
 
 ### Shared Backend: QBE
 
-Both frontends share the [QBE](https://c9x.me/compile/) (Quick Backend) compiler infrastructure. QBE provides SSA construction, optimisation passes, register allocation, and instruction selection for multiple architectures. FasterBASIC integrates QBE as a library (not a separate process), building it directly into the compiler binary.
+The [QBE](https://c9x.me/compile/) (Quick Backend) compiler infrastructure. QBE provides SSA construction, optimisation passes, register allocation, and instruction selection for multiple architectures. FasterBASIC integrates QBE as a library (not a separate process), building it directly into the compiler binary.
 
-### AOT Pipeline (C++ Frontend)
+### AOT Pipeline 
 
 The AOT compiler follows a classic three-stage design, implemented primarily in C++17.
 
 #### 1. The Frontend
 
-Located in `fsh/FasterBASICT/src`, the frontend is responsible for parsing the BASIC source code.
+Responsible for parsing the BASIC source code.
 - **Lexer & Parser**: A custom recursive descent parser converts BASIC source code into an Abstract Syntax Tree (AST).
 - **Semantic Analysis**: Type checking and scope resolution occur here. The type system supports standard primitives (`INTEGER`, `FLOAT`, `DOUBLE`, `STRING`) as well as `USER_DEFINED` types and `UNICODE` support.
 - **Command Registry**: The language uses a modular command registry (`command_registry_core.cpp`), allowing for easy addition of new keywords and statements without destabilising the core parser.
@@ -55,9 +52,9 @@ This is the heart of the recent improvements. The compiler transforms the AST in
     → Standalone Native Binary
 ```
 
-### JIT Pipeline (Zig Frontend)
+### JIT Pipeline 
 
-The Zig frontend (`fbc`) adds a complete **Just-In-Time compilation engine** that compiles and executes BASIC programs in-process without touching the filesystem. The JIT shares the same QBE optimisation backend but replaces the system assembler and linker with custom Zig modules.
+The Zig nbc adds a complete **Just-In-Time compilation engine** that compiles and executes BASIC programs in-process without touching the filesystem. The JIT shares the same QBE optimisation backend but replaces the system assembler and linker with custom Zig modules.
 
 #### 1. The Frontend (Zig)
 
