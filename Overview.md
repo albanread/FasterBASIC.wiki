@@ -1,6 +1,6 @@
 # FasterBASIC: Compiler Architecture & Language Review
 
-## Executive Summary
+## overview
 
 FasterBASIC is a modern, high-performance implementation of the BASIC programming language. Unlike traditional BASIC interpreters, FasterBASIC is a full compiler that generates native machine code for AMD64, ARM64, and RISC-V architectures.
 
